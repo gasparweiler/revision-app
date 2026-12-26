@@ -1,0 +1,52 @@
+/* Écriture au stylet et écran partagé des PDF (22.12). Fichier à part de style.css : y toucher ne refait pas les PDF des fiches. */
+.f-page, .lect-feuille { position: relative; }
+svg.encre { position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: 1; overflow: visible; pointer-events: none; z-index: 2; }
+svg.encre path { fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.encre-zone { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.encre-barre { display: flex; align-items: center; gap: 6px; padding: 6px 8px; background: #fff; }
+.encre-barre[hidden] { display: none; }
+.encre-barre > span { flex: 1; }
+.encre-barre .btn { min-height: 40px; padding-left: 12px; padding-right: 12px; }
+.encre-barre .btn i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; }
+.encre-barre .btn.actif { background: var(--accent-doux); color: var(--accent); box-shadow: inset 0 0 0 1.5px var(--accent); }
+.encre-barre .btn:disabled { opacity: .4; }
+#vue > .encre-barre { position: sticky; top: 8px; z-index: 30; margin: 12px 0 0; border-radius: 14px; box-shadow: 0 2px 12px rgb(0 0 0 / .12); }
+@media (max-width: 1023px) { #vue > .encre-barre { top: calc(env(safe-area-inset-top) + 62px); } }
+.lecteur .encre-barre { border-bottom: 1px solid rgb(0 0 0 / .1); padding: 5px 12px; }
+
+.lect-corps { flex: 1; min-height: 0; display: flex; }
+.lect-cote { flex: 1 1 0; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+.lect-cote .lect-pages { min-height: 0; }
+.lecteur.partage .lect-cote.gauche { flex: none; width: calc(var(--sep, 50%) - 7px); }
+.lect-sep { flex: none; width: 14px; cursor: col-resize; touch-action: none; background: #c9c9d1; display: flex; align-items: center; justify-content: center; }
+.lect-sep::before { content: ""; width: 4px; height: 44px; border-radius: 2px; background: #fff; }
+.lect-tete { display: flex; align-items: center; gap: 6px; padding: 5px 8px; background: #fff; border-bottom: 1px solid rgb(0 0 0 / .1); }
+.lect-tete select { flex: 1; min-width: 0; min-height: 40px; }
+.lect-tete .btn { flex: none; min-height: 40px; padding-left: 11px; padding-right: 11px; }
+.lect-page2 { flex: none; font-size: 13px; color: var(--texte-2); font-variant-numeric: tabular-nums; }
+.lect-barre .btn.actif { background: var(--accent-doux); color: var(--accent); }
+@media (max-width: 699px) { /* téléphone : l'un au-dessus de l'autre */
+  .lect-corps { flex-direction: column; }
+  .lecteur.partage .lect-cote.gauche { width: auto; height: calc(var(--sep, 50%) - 7px); }
+  .lect-sep { width: auto; height: 14px; cursor: row-resize; }
+  .lect-sep::before { width: 44px; height: 4px; }
+  .lecteur.partage .lect-titre { display: none; }
+  .lecteur.partage .lect-barre { justify-content: space-between; }
+}
+.lecteur.partage .lect-pages { padding-bottom: 8px; }
+.lecteur.partage .lect-pages::after { content: ""; display: block; height: 55vh; } /* pages étroites : la dernière doit pouvoir monter en haut */
+@media (max-width: 559px) { .lect-barre { flex-wrap: wrap; } .lect-titre { flex-basis: 30%; } }
+
+/* Fiche en écran partagé (comparer.js) : ma version et la version complétée */
+body.compare-ouvert { overflow: hidden; }
+.comparer .f-zone { margin: 0 auto; padding: 0; overflow: visible; }
+.comparer .f-cadre { margin: 0; }
+.comp-titre { flex: none; padding: 4px 12px; font-size: 13px; font-weight: 600; color: var(--texte-2); background: #fff; border-bottom: 1px solid rgb(0 0 0 / .1); }
+@media (orientation: portrait) {
+  .comparer .lect-corps { flex-direction: column; }
+  .lecteur.comparer .lect-cote.gauche { width: auto; height: calc(var(--sep, 50%) - 7px); }
+  .comparer .lect-sep { width: auto; height: 14px; cursor: row-resize; }
+  .comparer .lect-sep::before { width: 44px; height: 4px; }
+}
+@media print { .comparer { display: none; } }
+@media (max-width: 559px) { .encre-barre { flex-wrap: wrap; } }

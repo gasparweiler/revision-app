@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f2f2f7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Révisions">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icone-180.png">
+<title>Révisions EPFL BA1</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b42318'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' text-anchor='middle' fill='white'%3E6%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="stylet.css">
+</head>
+<body>
+<header class="barre-haut">
+  <button type="button" class="btn-icone" id="ouvrirMenu" aria-label="Menu"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <span class="titre-haut" id="titreHaut">Révisions BA1</span>
+  <a href="#/reglages" id="etatHaut" class="etat-haut"></a>
+</header>
+<div class="app">
+  <aside class="barre" id="barre">
+    <a class="marque" href="#/">
+      <span class="logo">6</span>
+      <span><strong>Révisions BA1</strong><small>GM · EPFL · 2026-2027</small></span>
+    </a>
+    <nav id="nav" aria-label="Navigation principale"></nav>
+    <div class="pied-barre">
+      <label class="date-sim" title="Pour voir la plateforme à une autre date (aperçu). Laisse vide pour la vraie date.">
+        <span>Date affichée</span>
+        <input type="date" id="dateSim">
+      </label>
+      <div id="etatServeur" class="etat"></div>
+    </div>
+  </aside>
+  <main id="vue" tabindex="-1"></main>
+</div>
+<div class="voile-menu" id="voileMenu"></div>
+<div class="onglets-bas" id="ongletsBas" role="navigation" aria-label="Navigation rapide"></div>
+<div id="bandeauChrono" class="bandeau-chrono" hidden></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="katex/katex.min.js"></script>
+<script src="md.js"></script>
+<script src="sync.js"></script>
+<script src="donnees.js"></script>
+<script src="ui.js"></script>
+<script src="feuille.js"></script>
+<script src="agenda.js"></script>
+<script src="vues.js"></script>
+<script src="outils.js"></script>
+<script src="stylet.js"></script>
+<script src="lecteur.js"></script>
+<script src="comparer.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
